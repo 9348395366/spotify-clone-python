@@ -1,0 +1,10 @@
+{
+  "id-DEMO": {
+    "username": "id-DEMO",
+    "password": "scrypt:32768:8:1$SJNs5ZYkCv4snWOp$eae427ea0f7ddcbc1932c420124050991d30ce94fd70175c4ce67ebda9a8e2d6aecf6caa4ae239f1e3dc6aa8f35e786107250045eca5b3375e0a3d8fa062d42b"
+  },
+  "DEMO": {
+    "username": "DEMO",
+    "password": "scrypt:32768:8:1$fzs4cBUJUPw5UX3f$9155fc73b9f037d20260d10b8c77e476ce54bfd18c5e0f3ba257f6e8c51f61c89becdb06c39ef9446f584a1afdc9c4859cc3512fc60d745df6a5ded1a6eae290"
+  }
+}

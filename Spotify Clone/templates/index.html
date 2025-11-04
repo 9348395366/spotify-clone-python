@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="./assets/logo.png">
+    <title>Lets Nacho.com</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- RGB animated border + logo -->
+    <div id="rgbBorder" aria-hidden="true">
+        <div class="rgb-edge top"></div>
+        <div class="rgb-edge bottom"></div>
+        <div class="rgb-edge left"></div>
+        <div class="rgb-edge right"></div>
+        <div id="rgbLogo">Lets Nacho</div>
+    </div>
+    <div class="main">
+        <div class="sidebar">
+            <div class="nav">
+                <div class="nav-option" style="opacity:1;">
+                    <i class="fa-solid fa-house"></i>
+                    <a href="#">Home</a>
+                </div>
+                 <div class="nav-option">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="#">Search</a>
+                </div>
+            </div>
+            <div class="library">
+                <div class="options">
+                    <div class="lib-option nav-option">
+                        <img src="./assets/library_icon.png">
+                        <a href="#">Your library</a>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="box">
+                        <p class="box-p1">Create your first playlist</p>
+                        <p class="box-p2">It's easy, we'll help you</p>
+                        <button class="bedge">Create Playlist</button>
+                    </div>
+                    <div class="box">
+                        <p class="box-p1">Let's find some podcasts to follow</p>
+                        <p class="box-p2">We'll keep you updated on new episodes</p>
+                        <button class="bedge">Browse podcasts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="main-content">
+            <div class="sticky-nav">
+                <div class="sticky-nav-icons">
+                    <img src="./assets/backward_icon.png">
+                    <img src="./assets/forward_icon.png" class="hide">
+                </div>
+                <div class="sticky-nav-option">
+                    <button class="bedge nav-item">Explore Premium</button>
+                    <button id="installBtn" class="bedge nav-item dark-badge"><i class="fa-solid fa-circle-down" style="margin-right:5px;"></i>Install App</button>
+                    <!-- RGB toggle -->
+                    <button id="rgbToggleBtn" class="bedge nav-item" title="Toggle RGB border">
+                        <span id="rgbToggleIcon">✨</span>
+                    </button>
+                    <!-- Theme toggle button (light / dark unique appearance) -->
+                    <button id="themeToggleBtn" class="bedge nav-item theme-toggle" title="Toggle theme" aria-pressed="false">
+                        <span id="themeIcon" class="theme-icon">🌙</span>
+                        <span class="theme-label">Theme</span>
+                    </button>
+                    {% if user %}
+                        <div class="nav-item user-area" style="display:flex; align-items:center; gap:0.5rem;">
+                            <div style="position:relative; display:inline-block">
+                                <img src="{{ user.avatar or url_for('serve_assets', filename='logo.png') }}" alt="avatar" class="user-avatar" id="userAvatar">
+                                {% if user.mobile_verified %}
+                                    <i class="fa-solid fa-circle-check" style="position:absolute; right:-6px; bottom:-6px; color:#1bd760; background:#000; border-radius:50%; padding:2px; font-size:0.7rem;"></i>
+                                {% endif %}
+                            </div>
+                            <span id="userName">{{ user.username }}</span>
+                            <a href="{{ url_for('logout') }}" class="bedge" style="margin-left:0.5rem; padding:0.25rem 0.5rem;">Logout</a>
+                        </div>
+                    {% else %}
+                        <div class="nav-item" style="display:flex; align-items:center; gap:0.5rem;">
+                            <a href="{{ url_for('login') }}" class="bedge nav-item">Log in</a>
+                            <a href="{{ url_for('register') }}" class="bedge nav-item dark-badge">Register</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <h2>Recently Played</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <img src="./assets/card1img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/card3img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/card4img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/card3img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/card4img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+            </div>
+
+            <h2>Featured Charts</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <img src="./assets/card5img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/card6img.jpeg" class="card-img" alt="Top 50 India">
+                    <p class="card-title">Top 50 - India</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+
+                 <div class="card">
+                    <img src="./assets/card1img.jpeg" class="card-img" alt="Top 50 Global">
+                    <p class="card-title">Top 50 - Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks...</p>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="music-player">
+            <div class="album"></div>
+            <div class="player">
+                <div class="player-controls">
+                   <div class="player-controls">
+                        <img src="./assets/player_icon1.png" class="player-control-icon" alt="Shuffle">
+                        <img src="./assets/player_icon2.png" class="player-control-icon" alt="Previous">
+                        <img id="playPauseBtn" src="/assets/play.svg" class="player-control-icon play" alt="Play/Pause">
+                        <img src="./assets/player_icon4.png" class="player-control-icon" alt="Next">
+                        <img src="./assets/player_icon5.png" class="player-control-icon" alt="Repeat">
+                    </div>
+                </div>
+                <div class="playback-bar">
+                    <span class="curr-time">00:00</span>
+                    <input type="range" min="0" max="100" step="1" class="progress-bar" aria-label="Playback progress">
+                    <span class="tot-time">3:33</span>
+                </div>
+            </div>
+            <div class="controls">
+                    <div class="volume-control" title="Volume">
+                        <button class="volume-button" aria-label="Toggle mute">
+                            <img src="{{ url_for('serve_assets', filename='volume_high.svg') }}" alt="volume" class="icon volume-icon">
+                        </button>
+                        <input class="volume-slider" type="range" min="0" max="100" step="1" aria-label="Volume slider">
+                    </div>
+            </div>
+        </div>
+        <!-- Profile / mobile verification modal -->
+        <div id="profileModal" class="profile-modal" aria-hidden="true">
+            <div class="profile-modal-content">
+                <h3>Profile</h3>
+                <div class="profile-row">
+                    <label for="mobileInput">Mobile number</label>
+                    <input id="mobileInput" type="text" placeholder="e.g. +1234567890">
+                </div>
+                <div class="profile-row">
+                    <button id="verifyMobileBtn" class="bedge">Verify (demo)</button>
+                    <button id="closeProfileBtn" class="bedge dark-badge">Close</button>
+                </div>
+                <div id="mobileStatus" style="margin-top:0.5rem; font-size:0.9rem; opacity:0.9;"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // expose current user info to client-side scripts (may be null)
+        window.CURRENT_USER = {{ user|tojson }};
+    </script>
+    <!-- Girl bot button + popup -->
+    <div class="girl-bot-btn">
+        <button id="girlBotBtn" class="bedge" aria-label="Open girl bot">
+            <img src="{{ url_for('serve_assets', filename='girl_bot.svg') }}" alt="girl bot" class="icon">
+        </button>
+    </div>
+    <!-- Dancing cartoon (CSS-based parts for smooth animation) -->
+    <div id="dancer" class="dancer" aria-hidden="true">
+        <div class="dancer-stage">
+            <div class="dancer-shadow"></div>
+            <div class="dancer-body">
+                <div class="head"></div>
+                <div class="torso"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+        </div>
+    </div>
+    <div id="girlBotPopup" class="girl-bot-popup" aria-hidden="true">
+        <div class="greeting" id="girlBotGreeting">Hello!</div>
+        <div class="subtitle" id="girlBotSubtitle">I'm here to say hi 😊</div>
+    </div>
+    <!-- Assistant toggle and panel -->
+    <div class="assistant-toggle">
+        <button id="assistantBtn" class="bedge assistant-btn" aria-label="Open assistant">
+            <img src="{{ url_for('serve_assets', filename='assistant_icon.svg') }}" alt="Assistant" class="icon assistant-icon">
+        </button>
+    </div>
+    <div id="assistantPanel" class="assistant-panel" aria-hidden="true">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                <img src="{{ url_for('serve_assets', filename='chat_icon.svg') }}" alt="chat" class="icon" style="height:1rem; width:1rem;">
+                <strong>Lets Nacho.com Assistant</strong>
+            </div>
+            <span id="listeningIndicator" class="listening-indicator" style="display:none;">Listening…</span>
+        </div>
+        <div id="assistantMessages" class="assistant-messages"></div>
+        <div class="assistant-input">
+            <input id="assistantInput" placeholder="Ask about music or say 'hey Nacho'...">
+            <button id="assistantSend" class="bedge">Send</button>
+            <button id="assistantMic" class="bedge dark-badge">🎤</button>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
